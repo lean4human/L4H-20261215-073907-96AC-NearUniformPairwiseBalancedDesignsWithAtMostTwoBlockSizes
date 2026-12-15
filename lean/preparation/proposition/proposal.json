@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points",
+      "id": "uniform-threshold",
+      "lean_fragment": "∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "成对平衡区组设计由满足 $2\\le |A_i|<n$ 的块 $A_i\\subseteq S$ 组成。",
+      "id": "proper-blocks",
+      "lean_fragment": "(∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every pair of distinct points of $S$ belongs to exactly one block.",
+      "id": "unique-pair",
+      "lean_fragment": "∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "块大小至多有两种取值",
+      "id": "two-sizes",
+      "lean_fragment": "(blocks.image (fun block => block.card)).card ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
+      "id": "all-blocks-error",
+      "lean_fragment": "∀ block ∈ blocks,\n              |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C * (n : ℝ) ^ (1 / 2 - c)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7924d2ace1c60042676ab89a5d3462cbf61542e",
+  "reading": {
+    "en": {
+      "contribution": "The statement fixes the two-size question as a proposition that can be proved or disproved.",
+      "credit": "P. Erdős and J. Larson asked this in 1982 after proving a power-saving bound with at most six distinct sizes.",
+      "motivation": "Ask how many block sizes are needed to keep every block close to the square root of the number of points.",
+      "statement": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points with at most two distinct block sizes and with\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
+      "title": "Near-uniform pairwise balanced designs with at most two block sizes"
+    },
+    "zh": {
+      "contribution": "将两种块大小的子问表述为可证或可否证的命题。",
+      "credit": "P. Erdős 和 J. Larson 于 1982 年给出至多六种大小的幂次误差构造，并提出这个子问。",
+      "motivation": "考察把每个块的大小控制在点数平方根附近时，能否只用至多两种大小。",
+      "statement": "是否存在实常数 $c>0$ 和 $C>0$ 及阈值 $N$，使得对每个整数 $n\\ge N$，都有一个 $n$ 点的成对平衡区组设计，块大小至多有两种取值，且每个块 $A_i$ 都满足下列界？\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$",
+      "title": "至多有两种块大小的近均匀成对平衡区组设计"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-073907-96AC-NearUniformPairwiseBalancedDesignsWithAtMostTwoBlockSizes",
+  "review_scope": {
+    "boundary_cases": "n = N 计入。阈值可增至至少 3。上界允许等号，大小计数允许一种。",
+    "correspondence": {
+      "conclusion": "每个这样的 n 都可选一个设计。不同块大小至多两种，所有块满足同一绝对值上界。",
+      "correspondence": "把式（1）的统一大 O 展开为绝对值不等式。有限集合按双射换标不改变任何条件。",
+      "definitions": "用 Fin n 表示 n 点集。每块是其有限子集，大小至少为 2 且严格小于 n，每对不同点恰好同属一块。",
+      "hypotheses": "正实数 c、C 与自然数阈值 N 一次选定，对所有 n ≥ N 使用。",
+      "reviewer": "site-review-Ak6nxLJJmHffzryR_D_MkMH1gd8vi3mDFYIji1iIX4s",
+      "scope": "保留两种大小子问及其继承的式（1）。原版登记为 open-question。",
+      "source_statement": "印刷第 132 页的两种大小子问承接第 129 页定理 1 式（1），第 131 页给出六种取值的构造。"
+    },
+    "dependencies": "本地 IsProperPBD 与 Mathlib 的 Fin、Finset 和实数运算。正式验证由题仓 CI 执行。",
+    "domains": "n、N 和块大小取自然数。误差、常数、平方根和幂取实数。",
+    "nonvacuity": "对 n ≥ 3，任取一对不同点即迫使块族非空。固定 c > 0 时，相对误差上界 C n⁻ᶜ 趋于零。",
+    "preparer": "site-publication-b7924d2ace1c60042676ab89a5d3462cbf61542e",
+    "reviewer": "site-review-Ak6nxLJJmHffzryR_D_MkMH1gd8vi3mDFYIji1iIX4s",
+    "source_sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
+    "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "P. Erdős",
+      "J. Larson"
+    ],
+    "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to two.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to two.",
+    "revision": "b7924d2ace1c60042676ab89a5d3462cbf61542e",
+    "sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d"
+  },
+  "source_digest": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
+  "sources": {
+    "README.md": {
+      "sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef ErdosLarsonTarget.IsProperPBD {n : ℕ} (blocks : Finset (Finset (Fin n))) : Prop :=\n  (∀ block ∈ blocks, 2 ≤ block.card ∧ block.card < n) ∧\n    ∀ x y : Fin n, x ≠ y →\n      ∃! block : Finset (Fin n), block ∈ blocks ∧ x ∈ block ∧ y ∈ block\n\n/-- Erdős and Larson, 1982, printed page 132, two block sizes. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (c C : ℝ) (N : ℕ), 0 < c ∧ 0 < C ∧\n    ∀ n : ℕ, N ≤ n →\n      ∃ blocks : Finset (Finset (Fin n)),\n        ErdosLarsonTarget.IsProperPBD blocks ∧\n          (blocks.image (fun block => block.card)).card ≤ 2 ∧\n            ∀ block ∈ blocks,\n              |(block.card : ℝ) - Real.sqrt (n : ℝ)| ≤ C * (n : ℝ) ^ (1 / 2 - c)\n",
+    "state": "preparing",
+    "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693"
+  },
+  "target_id": "proposition"
+}
