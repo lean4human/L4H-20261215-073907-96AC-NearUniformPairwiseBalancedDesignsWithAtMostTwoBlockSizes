@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "量词包含 n=N。增加 N 至少为三只会缩短有限前缀，所以不改最终存在性。",
+      "clause": "uniform-threshold",
+      "conclusion": "每个达到统一阈值的整数 n 都可单独选择一个满足其余条款的设计。",
+      "definitions": "Fin n 的元素用从零至 n 减一的标签表示任意 n 点集合。",
+      "dependencies": "对任意恰有 n 个元素的有限点集，经与 Fin n 的双射搬运所有块及点对关系。",
+      "hypotheses": "两个实常数均严格为正，点数 n 需要达到同一个自然数阈值 N，再为该 n 选择设计。",
+      "nonvacuity": "每一有限阈值以上都有无穷多个自然数。",
+      "quantifiers": "先存在 c、C、N，再对每个 n 选择设计。",
+      "scope_and_credit": "Erdős 与 Larson 1982 年原刊印刷第 129 页定理 1 提供点数和误差要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许二元块，排除一元块与全点集块。",
+      "clause": "proper-blocks",
+      "conclusion": "块大小至少 2 且严格小于 n。",
+      "definitions": "每个块表示为 Fin n 上的有限子集，card 为该子集含有的互异点数。",
+      "dependencies": "Finset.card 和 IsProperPBD。",
+      "hypotheses": "大小约束的对象是属于所选设计的块，对其他任意子集没有附加要求。",
+      "nonvacuity": "n ≥ 3 时点对覆盖迫使块族非空，每块至少含两个点。",
+      "quantifiers": "对所选设计的每一个块均施加同一大小限制，包含设计里最小与最大的块。",
+      "scope_and_credit": "见 Erdős 与 Larson 1982 年原刊印刷第 129 页正文首段的设计定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x=y 时不会触发点对覆盖。x 与 y 互换不改变包含两者的唯一块。",
+      "clause": "unique-pair",
+      "conclusion": "唯一性约束属于设计且含两点的整个块。",
+      "definitions": "块族由 Fin n 的有限子集组成，Finset 的相等关系按所含点决定，不区分重复标号。",
+      "dependencies": "在 Fin n 上用存在唯一量词指定块，三个成员条件要求它属于设计并同时包含两点。",
+      "hypotheses": "只考虑两个不同的点 x 与 y。对角情形不属于原刊的无序点对。",
+      "nonvacuity": "n ≥ 3 时至少有一对不同点，故块族非空。",
+      "quantifiers": "任取两个不同点，恰好一个块包含两者。",
+      "scope_and_credit": "这是 Erdős 与 Larson 1982 年原刊印刷第 129 页首段的对平衡条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "重复大小只计一次，只出现一种大小也合格。",
+      "clause": "two-sizes",
+      "conclusion": "所有块基数所成有限像集合的基数不超过二，允许其中任一容许大小出现多次。",
+      "definitions": "Finset.image 汇集不同基数。",
+      "dependencies": "Finset.image 和 Finset.card。",
+      "hypotheses": "同一个合法设计还须满足全块误差界。",
+      "nonvacuity": "n ≥ 3 时至少出现一种大小。",
+      "quantifiers": "对每个 n 选出的设计，限制其全部块大小的取值集合。",
+      "scope_and_credit": "原刊第 131 页六种构造及第 132 页两种子问。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许边界取等号，可取阈值至少为 3。",
+      "clause": "all-blocks-error",
+      "conclusion": "大小与 √n 的两侧偏差都受同一个上界控制。",
+      "definitions": "块大小与 n 转为实数，指数为 1/2−c。",
+      "dependencies": "块基数与点数先转入实数域，再计算绝对偏差、平方根和指数为 1/2−c 的幂。",
+      "hypotheses": "c 与 C 为正实常数，n 已达到统一阈值，接受误差界的对象是所选设计中的任一块。",
+      "nonvacuity": "因为 c>0，误差与平方根之比至多为 C 乘 n 的负 c 次幂，随 n 增大趋于零。",
+      "quantifiers": "同一 c、C 约束每个合格 n 的每个块。",
+      "scope_and_credit": "原刊第 129 页式（1），由第 132 页子问继承。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ae821e00bea1f5117f18a673a556568df56ba5b7abaae61b05f56b43502772f",
+  "repository": "lean4human/L4H-20261215-073907-96AC-NearUniformPairwiseBalancedDesignsWithAtMostTwoBlockSizes",
+  "reviewer_operation": "site-review-Ak6nxLJJmHffzryR_D_MkMH1gd8vi3mDFYIji1iIX4s",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 129 页正文给出设计条件，定理 1 式（1）给出所有充分大 n 和所有块的统一幂次误差。第 132 页询问能否把第 131 页构造的六种取值上限降为两种。证明冻结命题即得到所问构造的存在性。否证则给出对每组正实常数和阈值都存在无法同时满足两项限制的点数。",
+  "source_digest": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
+  "target_id": "proposition"
+}

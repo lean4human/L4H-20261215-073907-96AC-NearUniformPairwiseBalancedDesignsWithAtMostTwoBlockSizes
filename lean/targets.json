@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693",
-      "source": {
-        "revision": "b7924d2ace1c60042676ab89a5d3462cbf61542e",
-        "path": "README.md",
-        "sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
-        "authors": [
-          "P. Erdős",
-          "J. Larson"
-        ],
-        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to two.",
-        "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to two."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist real constants $c>0$ and $C>0$ and a threshold $N$ such that for every integer $n\\ge N$ there is a pairwise balanced design on $n$ points with at most two distinct block sizes and with\n$$\\left|\\lvert A_i\\rvert-\\sqrt{n}\\right|\\le C n^{1/2-c}$$\nfor every block $A_i$?",
@@ -36,7 +23,44 @@
           "title": "至多有两种块大小的近均匀成对平衡区组设计",
           "value": "在保留原文定理 1 的统一幂次改进界时，检验各个充分大点集上能否减少块大小的取值种数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "n = N 计入。阈值可增至至少 3。上界允许等号，大小计数允许一种。",
+        "correspondence": {
+          "conclusion": "每个这样的 n 都可选一个设计。不同块大小至多两种，所有块满足同一绝对值上界。",
+          "correspondence": "把式（1）的统一大 O 展开为绝对值不等式。有限集合按双射换标不改变任何条件。",
+          "definitions": "用 Fin n 表示 n 点集。每块是其有限子集，大小至少为 2 且严格小于 n，每对不同点恰好同属一块。",
+          "hypotheses": "正实数 c、C 与自然数阈值 N 一次选定，对所有 n ≥ N 使用。",
+          "reviewer": "site-review-Ak6nxLJJmHffzryR_D_MkMH1gd8vi3mDFYIji1iIX4s",
+          "scope": "保留两种大小子问及其继承的式（1）。原版登记为 open-question。",
+          "source_statement": "印刷第 132 页的两种大小子问承接第 129 页定理 1 式（1），第 131 页给出六种取值的构造。"
+        },
+        "dependencies": "本地 IsProperPBD 与 Mathlib 的 Fin、Finset 和实数运算。正式验证由题仓 CI 执行。",
+        "domains": "n、N 和块大小取自然数。误差、常数、平方根和幂取实数。",
+        "evidence": {
+          "audit_sha256": "4298052c59b3459d95a51e7f1bfadc3b78432326053561d3f8414bc555592172",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ae821e00bea1f5117f18a673a556568df56ba5b7abaae61b05f56b43502772f"
+        },
+        "nonvacuity": "对 n ≥ 3，任取一对不同点即迫使块族非空。固定 c > 0 时，相对误差上界 C n⁻ᶜ 趋于零。",
+        "preparer": "site-publication-b7924d2ace1c60042676ab89a5d3462cbf61542e",
+        "reviewer": "site-review-Ak6nxLJJmHffzryR_D_MkMH1gd8vi3mDFYIji1iIX4s",
+        "source_sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
+        "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693"
+      },
+      "source": {
+        "authors": [
+          "P. Erdős",
+          "J. Larson"
+        ],
+        "locator": "P. Erdős and J. Larson, On pairwise balanced block designs with the sizes of blocks as uniform as possible. Annals of Discrete Mathematics 15 (1982), 129–134. Printed page 132, paragraph after the probabilistic proof of Theorem 1, asking whether six block sizes can be reduced to two.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Larson proved the power-saving estimate with at most six distinct sizes in their constructive proof of Theorem 1. They asked whether the number of sizes could be reduced to two.",
+        "revision": "b7924d2ace1c60042676ab89a5d3462cbf61542e",
+        "sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d"
+      },
+      "state": "ready",
+      "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693"
     }
   }
 }
