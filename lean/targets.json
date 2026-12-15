@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "a0be2be22aa369e9cb44d2aaa3f0a81a2795fce41790f19d4c3a1aec46b5c693",
       "source": {
-        "revision": "a5801c1467ea6ab0534bfb31c9e672eb0815874d",
+        "revision": "b7924d2ace1c60042676ab89a5d3462cbf61542e",
         "path": "README.md",
-        "sha256": "ce27d1c90329fa1ea0cd22a9ac2a840ee8243cefd16e64c8ddb81635f17e5c50",
+        "sha256": "50efbf43151f88ba94a24230385ef4d3079567e0681e5546a05cd11c34c1934d",
         "authors": [
           "P. Erdős",
           "J. Larson"
